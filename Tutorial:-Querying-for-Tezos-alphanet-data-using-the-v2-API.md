@@ -359,6 +359,8 @@ Now that we know how to use metadata queries to understand the available data, w
 
 Now that we are armed with all the metadata we need, we can actually start pulling the data we want.
 
+The query bodies for data queries can be pretty complicated so make sure you read the [latest spec](https://github.com/Cryptonomic/Conseil/blob/master/doc/MetadataAndQuery.md) to ensure you understand the payloads shown here. 
+
 ### Fetching delegations in a block range
 
 Let's try to find all delegations between blocks 10,000 and 12,000 and report both the delegators and the bakers they are delegating to.
