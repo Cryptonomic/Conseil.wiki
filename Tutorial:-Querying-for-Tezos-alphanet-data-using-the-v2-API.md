@@ -556,4 +556,4 @@ So there we have it..there are some zero balance accounts delegating to this rat
 
 ## Conclusion
 
-Thanks for reading this tutorial so far. If you encountered any issues, feel free to join our Riot group for [developers](https://matrix.to/#/!rUwpbdwWhWgKINPyOD:cryptonomic.tech) and get help. As people read this tutorial and provide feedback, we will add more example queries so make sure to come back here to learn more. Happy querying!
+Thanks for reading this tutorial so far. If you encounter any issues, feel free to join our Riot group for [developers](https://matrix.to/#/!rUwpbdwWhWgKINPyOD:cryptonomic.tech) and get help. As people read this tutorial and provide feedback, we will add more example queries so make sure to come back here to learn more. Happy querying!
