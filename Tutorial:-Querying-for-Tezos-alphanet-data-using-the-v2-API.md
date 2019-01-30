@@ -461,3 +461,99 @@ In the above query we
 - limited the returned results to 1,000 records.
 
 As it turns out, there were five delegation operations between blocks 10,000 and 12,000.
+
+### Fetching the top ten accounts delegating to a specific baker
+
+Assuming, dear reader, you did your homework and had a look at the accounts metadata, we can now fetch some data about accounts. Let's find out who the top ten accounts are by balance delegating to tz3WXYtyDUNL91qfiCJtVUX746QpNv5i5ve5. 
+
+Method: POST
+
+URL: {{protocol}}://{{hostname}}:{{port}}/v2/data/tezos/alphanet/accounts
+
+Body:
+
+```json
+{
+"fields": ["account_id", "balance", "manager"],
+"predicates": [
+  {
+    "field": "delegate_value",
+    "operation": "eq",
+    "set": [
+      "tz3WXYtyDUNL91qfiCJtVUX746QpNv5i5ve5"
+    ],
+    "inverse": false
+  }
+],
+  "orderBy":[
+    {
+      "field":"balance", 
+      "direction": "desc"
+    }
+  ],
+  "limit": 10
+}
+```
+
+Returned results:
+
+```json
+[
+    {
+        "account_id": "tz3WXYtyDUNL91qfiCJtVUX746QpNv5i5ve5",
+        "balance": 5039779731129,
+        "manager": "tz3WXYtyDUNL91qfiCJtVUX746QpNv5i5ve5"
+    },
+    {
+        "account_id": "KT1N82y6jxThaot6bQC71SjGLDAgrpbchhJm",
+        "balance": 100097400,
+        "manager": "tz1efSQdjbTut8NyqE6VEj6CcyRP5mL97SNi"
+    },
+    {
+        "account_id": "KT1QTN1gQcriFXH66CbuGiSthTQMSn132Xea",
+        "balance": 49997400,
+        "manager": "tz1eTWXji7vyujRKgTWooxtNJ9v1vaZAcoZM"
+    },
+    {
+        "account_id": "KT1KMULX2UzK5TEoYNdpG6yVadyAkSLAVQEQ",
+        "balance": 30008700,
+        "manager": "tz1efSQdjbTut8NyqE6VEj6CcyRP5mL97SNi"
+    },
+    {
+        "account_id": "KT1HkQP7vjzz7pVUbfvpcXFRLwCaexAWZF1C",
+        "balance": 9700000,
+        "manager": "tz1avC8UZU9ac4D6vM2uvsMJrD1bCCs3H1bF"
+    },
+    {
+        "account_id": "KT19RhkHK8ssqXX1VxSSpyuyMXHK6V9RHizs",
+        "balance": 700000,
+        "manager": "tz1gMB9okXn69i72trh5mRHPCXShzezEAooR"
+    },
+    {
+        "account_id": "KT1DjgmUxRZt5evA99somusn96Sjdnj1mhkd",
+        "balance": 239200,
+        "manager": "tz1TMy2CNtiUViYp4LmkwaNAatMxYgvdKa5a"
+    },
+    {
+        "account_id": "KT1S3aDfc5CJqSXDXnyJVarmywDBFg9SaH1M",
+        "balance": 197400,
+        "manager": "tz1eTWXji7vyujRKgTWooxtNJ9v1vaZAcoZM"
+    },
+    {
+        "account_id": "KT1V3ri4nnNQTsG52ypMQhZsnZpJEDi6gB4J",
+        "balance": 0,
+        "manager": "tz1aCy8b6Ls4Gz7m5SbANjtMPiH6dZr9nnS2"
+    },
+    {
+        "account_id": "KT1UAq7cAaaza2Kf48fF9zAPhkiVgVd86Neo",
+        "balance": 0,
+        "manager": "tz1efSQdjbTut8NyqE6VEj6CcyRP5mL97SNi"
+    }
+]
+```
+
+So there we have it..there are some zero balance accounts delegating to this rather well-endowed baker!
+
+## Conclusion
+
+Thanks for reading this tutorial so far. If you encountered any issues, feel free to join our Riot group for [developers](https://matrix.to/#/!rUwpbdwWhWgKINPyOD:cryptonomic.tech) and get help. As people read this tutorial and provide feedback, we will add more example queries so make sure to come back here to learn more. Happy querying!
