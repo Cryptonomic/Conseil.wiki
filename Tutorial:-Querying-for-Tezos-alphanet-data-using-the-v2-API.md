@@ -107,11 +107,11 @@ So this means we can query for information about blocks, accounts, operation gro
 
 ### Getting attributes for entities
 
-The entities above effectively correspond to tables in the Conseil database. Let's now investigate what which columns from these tables are available. Here is the query for blocks metadata:
+The entities above effectively correspond to tables in the Conseil database. Let's now investigate what which columns from these tables are available. Here is the query for operations metadata:
 
 Method: GET
 
-URL: {{protocol}}://{{hostname}}:{{port}}/v2/metadata/tezos/alphanet/blocks/attributes
+URL: {{protocol}}://{{hostname}}:{{port}}/v2/metadata/tezos/alphanet/operations/attributes
 
 Returned data:
 
