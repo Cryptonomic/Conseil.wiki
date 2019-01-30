@@ -2,6 +2,17 @@
 
 In this walkthrough, we will use version two of the Conseil API to query for some Tezos alphanet blockchain data.
 
+You will need to either run your own Conseil instance or ask Cryptonomic for access to their `dev` instance going against the Tezos alphanet.
+
+URLs in this tutorial have these placeholders in them:
+- {{protocol}} - HTTP or HTTPS
+- {{hostname}} - Conseil hostname, e.g. `localhost`
+- {{port}} - Conseil port, e.g. `443` or `1337`
+
+All queries require an API key to work. You will either need to set an API key in your own Conseil instance or request one from Cryptonomic if you are using their server. In any case, an HTTP header called `apiKey` needs to be set with the value set to a valid API key. 
+
+Finally, all POST queries in this tutorial expect the `Content-Type` header to be set to `application/json`. 
+
 ## Metadata Queries
 
 Let us first use the metadata queries to ensure we can get the data we want. 
