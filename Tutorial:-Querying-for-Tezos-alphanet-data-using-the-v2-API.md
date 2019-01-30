@@ -357,3 +357,94 @@ Now that we know how to use metadata queries to understand the available data, w
 
 ## Data Queries
 
+Now that we are armed with all the metadata we need, we can actually start pulling the data we want.
+
+### Fetching delegations in a block range
+
+Let's try to find all delegations between blocks 10,000 and 12,000 and report both the delegators and the bakers they are delegating to.
+
+Method: POST
+
+URL: {{protocol}}://{{hostname}}:{{port}}/v2/data/tezos/alphanet/operations
+
+Body:
+```json
+{
+"fields": ["operation_group_hash", "block_level", "kind", "source", "delegate"],
+"predicates": [
+  {
+    "field": "kind",
+    "operation": "in",
+    "set": [
+      "delegation"
+    ],
+    "inverse": false
+  },
+  {
+    "field": "block_level",
+    "operation": "between",
+    "set": [
+      10000, 12000
+    ],
+    "inverse": false
+  }
+],
+  "orderBy":[
+    {
+      "field":"balance", 
+      "direction": "desc"
+    }
+  ],
+  "limit": 1000
+}
+```
+
+Returned data:
+
+```json
+[
+    {
+        "source": "tz1SsvTqeMmR9FW1D81dw9AaZPPwxSKFGuja",
+        "block_level": 10232,
+        "operation_group_hash": "onjnC72xRyE1Z2mydkGPRJkmiawFi9Y78JVKQQo4chd7oJLcFrz",
+        "delegate": "tz1SsvTqeMmR9FW1D81dw9AaZPPwxSKFGuja",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1db53osfzRqqgQeLtBt4kcFcQoXJwPJJ5G",
+        "block_level": 11143,
+        "operation_group_hash": "op4GYeewLZt9kvv3PYDWJph9cAZTVirrp6uJXVbxBg7JWnULg34",
+        "delegate": "tz1db53osfzRqqgQeLtBt4kcFcQoXJwPJJ5G",
+        "kind": "delegation"
+    },
+    {
+        "source": "KT1Bq7LEmYJyjghJAMMxt3V9FqXy9pfXAqrq",
+        "block_level": 11826,
+        "operation_group_hash": "opPs7KAVZHdieascPba2KwK5EkmHvX7ZyjGkrVWYepFLUQRg4qV",
+        "delegate": "tz1LdZ6S8ScNMgaCLqrekDvbBWhLqtUebk23",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1Q9oZm21A3jhHjNUtrnVYEy8PbUeBf2wUV",
+        "block_level": 11029,
+        "operation_group_hash": "oodzAkkQyYeUHN9SpLf4dnGwcehxsY9UKGTXVoekc4ogX5R9a9Q",
+        "delegate": "tz1Q9oZm21A3jhHjNUtrnVYEy8PbUeBf2wUV",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1bxe2zpe15B2TKajfT67Zp5oey6ptb5bsv",
+        "block_level": 11236,
+        "operation_group_hash": "onrpv2ana8A3X5T97hi2HGESd4frNfpuHuXL2mNAxwuhwZP25jH",
+        "delegate": "tz1bxe2zpe15B2TKajfT67Zp5oey6ptb5bsv",
+        "kind": "delegation"
+    }
+]
+```
+
+In the above query we
+- asked for five specific columns
+- applied two conditions
+- set a specific sort order
+- limited the returned results to 1,000 records.
+
+As it turns out, there were five delegation operations between blocks 10,000 and 12,000.
