@@ -93,3 +93,267 @@ Returned data:
 ```
 
 So this means we can query for information about blocks, accounts, operation groups, operations and fees. 
+
+### Getting attributes for entities
+
+The entities above effectively correspond to tables in the Conseil database. Let's now investigate what which columns from these tables are available. Here is the query for blocks metadata:
+
+Method: GET
+
+URL: {{protocol}}://{{hostname}}:{{port}}/v2/metadata/tezos/alphanet/blocks/attributes
+
+Returned data:
+
+```json
+[
+    {
+        "name": "operation_id",
+        "displayName": "Operation id",
+        "dataType": "Int",
+        "cardinality": 978326,
+        "keyType": "UniqueKey",
+        "entity": "operations"
+    },
+    {
+        "name": "operation_group_hash",
+        "displayName": "Operation group hash",
+        "dataType": "String",
+        "cardinality": 966232,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "kind",
+        "displayName": "Kind",
+        "dataType": "String",
+        "cardinality": 8,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "level",
+        "displayName": "Level",
+        "dataType": "Int",
+        "cardinality": 137398,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "delegate",
+        "displayName": "Delegate",
+        "dataType": "String",
+        "cardinality": 66,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "slots",
+        "displayName": "Slots",
+        "dataType": "String",
+        "cardinality": 355113,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "nonce",
+        "displayName": "Nonce",
+        "dataType": "String",
+        "cardinality": 4268,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "pkh",
+        "displayName": "Pkh",
+        "dataType": "String",
+        "cardinality": 674,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "secret",
+        "displayName": "Secret",
+        "dataType": "String",
+        "cardinality": 674,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "source",
+        "displayName": "Source",
+        "dataType": "String",
+        "cardinality": 1166,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "fee",
+        "displayName": "Fee",
+        "dataType": "Decimal",
+        "cardinality": 430,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "counter",
+        "displayName": "Counter",
+        "dataType": "Decimal",
+        "cardinality": 10921,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "gas_limit",
+        "displayName": "Gas limit",
+        "dataType": "Decimal",
+        "cardinality": 384,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "storage_limit",
+        "displayName": "Storage limit",
+        "dataType": "Decimal",
+        "cardinality": 103,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "public_key",
+        "displayName": "Public key",
+        "dataType": "String",
+        "cardinality": 1097,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "amount",
+        "displayName": "Amount",
+        "dataType": "Decimal",
+        "cardinality": 6574,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "destination",
+        "displayName": "Destination",
+        "dataType": "String",
+        "cardinality": 4297,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "parameters",
+        "displayName": "Parameters",
+        "dataType": "String",
+        "cardinality": 518,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "manager_pubkey",
+        "displayName": "Manager pubkey",
+        "dataType": "String",
+        "cardinality": 202,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "balance",
+        "displayName": "Balance",
+        "dataType": "Decimal",
+        "cardinality": 757,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "spendable",
+        "displayName": "Spendable",
+        "dataType": "Boolean",
+        "cardinality": 1,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "delegatable",
+        "displayName": "Delegatable",
+        "dataType": "Boolean",
+        "cardinality": 1,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "script",
+        "displayName": "Script",
+        "dataType": "String",
+        "cardinality": 154,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "status",
+        "displayName": "Status",
+        "dataType": "String",
+        "cardinality": 4,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "block_hash",
+        "displayName": "Block hash",
+        "dataType": "String",
+        "cardinality": 137391,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "block_level",
+        "displayName": "Block level",
+        "dataType": "Int",
+        "cardinality": 137392,
+        "keyType": "NonKey",
+        "entity": "operations"
+    },
+    {
+        "name": "timestamp",
+        "displayName": "Timestamp",
+        "dataType": "DateTime",
+        "cardinality": 137392,
+        "keyType": "NonKey",
+        "entity": "operations"
+    }
+]
+```
+
+Wow, that's a lot of attributes to explore! Observe that the returned data lists for each attribute things like its cardinality, i.e. how many unique values the attribute has, and data type. 
+
+Querying for attributes for blocks and accounts is left as an exercise for the reader!
+
+### Getting unique operation kinds
+
+Let's now figure out how many different kinds of operations Conseil has in its database.
+
+Method: GET
+
+URL: {{protocol}}://{{hostname}}:{{port}}/v2/metadata/tezos/alphanet/operations/kind
+
+Returned data:
+```json
+[
+    "seed_nonce_revelation",
+    "delegation",
+    "transaction",
+    "activate_account",
+    "origination",
+    "reveal",
+    "double_baking_evidence",
+    "endorsement"
+]
+```
+
+Of course, Tezos supports more operation kinds but these are just the ones Conseil came across in alphanet at the point at which it was queried. 
+
+Now that we know how to use metadata queries to understand the available data, we can move on to querying for data.
+
+## Data Queries
+
