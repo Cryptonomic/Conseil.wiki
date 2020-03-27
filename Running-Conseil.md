@@ -8,6 +8,8 @@ Conseil needs access to a [Postgres](https://www.postgresql.org/) database that 
 
 Conseil also needs access to a Tezos node to collect blockchain data. Instructions for running Tezos can be found on the [Tezos documentation site](http://doc.tzalpha.net/index.html). 
 
+Synchronizing Lorre from scratch, i.e. downloading all the blockchain data into the database, can take a very long time. We therefore recommend using the database dumps we provide on the [releases page](https://github.com/Cryptonomic/Conseil/releases). These dumps can be applied to your Postgres database using the [pg_restore](https://www.postgresql.org/docs/10/app-pgrestore.html) tool.
+
 ## Run using Docker
 
 ### Fetching an image from DockerHub
