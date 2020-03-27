@@ -1,76 +1,84 @@
-## Running Conseil
+# Running Conseil
 
+Conseil can either be run in a Docker container or as a JAR file using a Java runtime environment.
 
-### Docker
+Please visit the [releases page](https://github.com/Cryptonomic/Conseil/releases) and use a git tag corresponding to a release of your choice. It is advisable to always use the latest release as blockchain protocols keep changing. 
 
-To build this project git clone it and run:
+Conseil needs access to a [Postgres](https://www.postgresql.org/) database that is set up with the right schema. To view a SQL file with the right schema, see the file `sql/conseil.sql` in the git branch or tag you are using. 
+
+Conseil also needs access to a Tezos node to collect blockchain data. Instructions for running Tezos can be found on the [Tezos documentation site](http://doc.tzalpha.net/index.html). 
+
+## Run using Docker
+
+### Fetching an image from DockerHub
+
+Conseil is available from [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil). This is the recommended option if you want to use an official release.
+
+_Piotr: Please add the commands for fetching the DockerHub image._
+
+### Building your own image
+
+Alternatively, to build your own image, clone the Conseil git repo, switch to your desired tag or branch and run this command:
 
 ```
 docker build -t conseil .
 ```
+### Running the Docker image
 
-The Container can be configured using the following environment variables:
+The container can be configured using the following environment variables:
 
 Database Config:
-
-
 * DB_Host - default: db
 * DB_User - default: user
 * DB_Password - default: password
 * DB_Database: default: conseil
 
-
-
 Tezos Node Config:
-
-
 * XTZ_Scheme - http or https, default : http
 * XTZ_Host - default: node
 * XTZ_Prefix - prefix for api calls, default: ""
 * XTZ_Port - default 8732
 * XTZ_Network - default mainnet
 
-
 Conseil Config:
-
-
 * API_PORT - Conseil API port, default: 80
 * API_KEY - Conseil API key, default: conseil
 
-Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file
+_Piotr: Please add the commands for adding these configurations_
 
-To run Lorre ( the indexer ) run:
+Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See Configuring Conseil for details on building a config file. (TBD: Add this page to the wiki)
+
+To start the Lorre indexer run:
 
 ```
 docker run conseil lorre
 ```
 
-and Conseil ( the API ):
+To start the Conseil API run:
 
 ```
 docker run conseil conseil
 ```
 
+## Running a JAR file
 
-## Running Conseil - classic
+### Fetch a prebuilt JAR file
 
+This is the recommended option if you simply want to run the latest release. Each [release](https://github.com/Cryptonomic/Conseil/releases) listed on GitHub has a JAR file attached which you can simply download. 
 
-Conseil has two entry points:
-- `src/main/tech/cryptonomic/Conseil/Conseil.scala` runs a server exposing a RESTful API over blockchain data, stored in its own database.
-- `src/main/tech/cryptonomic/Conseil/Lorre.scala` is a background process that loops and synchronizes (Tezos) blockchain data to database.
+### Build your own JAR
 
-### Warning
+Alternatively, you can build your JAR file by following the instructions on Building Conseil. 
 
-The Conseil server should be run behind a proxy such as Nginx with TLS enabled through something like LetsEncrypt. Futhermore, [HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) and [Certification Authority Authorization](https://en.wikipedia.org/wiki/DNS_Certification_Authority_Authorization) are highly recommended!
+### Run the JAR file
 
-### Prerequisites
+You will need to create a configuration file. See Configuring Conseil for details. (TBD: Add this page to the wiki)
 
-Development
-- JDK (> 8.x)
-- Scala (> 2.12.x)
-- SBT (> 1.2.6)
-- A database supported by Typesafe Slick, e.g. Postgres
+To start the Lorre indexer:
 
-Deployment
-- JRE (> 8.x)
-- A database supported by Typesafe Slick, e.g. Postgres
+`java -jar test.jar tech.cryptonomic.conseil.Conseil -Dconfig.file=conseil.conf`
+
+To start the Conseil API:
+
+`java -jar test.jar tech.cryptonomic.conseil.Conseil -Dconfig.file=conseil.conf`
+
