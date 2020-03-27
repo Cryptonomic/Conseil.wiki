@@ -19,7 +19,7 @@ Conseil is available from [dockerhub](https://hub.docker.com/r/cryptonomictech/c
 
 You can pull docker image with:
 ```
-docker pull cryptonomictech/conseil:0.2008.0020
+docker pull cryptonomictech/conseil:0.2013.0022
 ```
 You can find available tags on our [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil/tags) page.
 
