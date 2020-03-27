@@ -16,7 +16,12 @@ Synchronizing Lorre from scratch, i.e. downloading all the blockchain data into 
 
 Conseil is available from [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil). This is the recommended option if you want to use an official release.
 
-_Piotr: Please add the commands for fetching the DockerHub image._
+
+You can pull docker image with:
+```
+docker pull cryptonomictech/conseil:0.2008.0020
+```
+You can find available tags on our [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil/tags) page.
 
 ### Building your own image
 
@@ -46,8 +51,6 @@ Conseil Config:
 * API_PORT - Conseil API port, default: 80
 * API_KEY - Conseil API key, default: conseil
 
-_Piotr: Please add the commands for adding these configurations_
-
 Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See Configuring Conseil for details on building a config file. (TBD: Add this page to the wiki)
 
 To start the Lorre indexer run:
@@ -56,10 +59,16 @@ To start the Lorre indexer run:
 docker run conseil lorre
 ```
 
-To start the Conseil API run:
+To start the Conseil API run: 
 
 ```
 docker run conseil conseil
+```
+
+To run container with environment variables stated before you can use `-e` parameter, for example:
+
+```
+docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 conseil lorre 
 ```
 
 ## Running a JAR file
