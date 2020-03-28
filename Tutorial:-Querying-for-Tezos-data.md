@@ -1,6 +1,6 @@
-# Querying for Tezos mainnet data using the v2 API
+# Querying for Tezos data
 
-In this walkthrough, we will use version two of the Conseil API to query for some Tezos mainnet blockchain data.
+In this walkthrough, we will use version two of the Conseil API to query for some Tezos `mainnet` blockchain data.
 
 You will need to either run your own Conseil instance or ask Cryptonomic for access to their `dev` instance going against the Tezos mainnet.
 
