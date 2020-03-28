@@ -30,4 +30,4 @@ This will clean any existing local artefacts, compile the project, and create a 
 
 You can now copy the outputted `conseil.jar` file to a location of your choice.
 
-See Running Conseil for instructions on how to run Conseil and Lorre using this JAR file. 
+See [[Running Conseil]] for instructions on how to run Conseil and Lorre using this JAR file. 
