@@ -2,6 +2,8 @@
 
 In this walk-through, we will use the Conseil API to query for some Tezos `mainnet` blockchain data.
 
+All queries in this query can be done in a user-friendly graphical manner using [Arronax](https://arronax.io/). 
+
 If you don't have a running Conseil instance, you can either use [Nautilus Cloud](https://nautilus.cloud/) or run your using the instructions on [[Running Conseil]]. 
 
 URLs in this tutorial have these placeholders in them:
