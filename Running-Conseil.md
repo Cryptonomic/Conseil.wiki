@@ -81,7 +81,7 @@ This is the recommended option if you simply want to run the latest release. Eac
 
 ### Build your own JAR
 
-Alternatively, you can build your JAR file by following the instructions on Building Conseil. 
+Alternatively, you can build your JAR file by following the instructions on [[Building Conseil]]. 
 
 ### Run the JAR file
 
