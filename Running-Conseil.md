@@ -2,6 +2,8 @@
 
 Conseil can either be run in a Docker container or as a JAR file using a Java runtime environment.
 
+If you don't want to run your own Conseil instance and prefer an easy hosted solution, check out [Nautilus Cloud](https://nautilus.cloud). 
+
 Please visit the [releases page](https://github.com/Cryptonomic/Conseil/releases) and use a git tag corresponding to a release of your choice. It is advisable to always use the latest release as blockchain protocols keep changing. 
 
 Conseil needs access to a [Postgres](https://www.postgresql.org/) database that is set up with the right schema. To view a SQL file with the right schema, see the file `sql/conseil.sql` in the git branch or tag you are using. 
