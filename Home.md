@@ -26,6 +26,8 @@ Conseil consists of two processes:
 
 # Developer Guides
 
+[[Environment configuration]]
+
 [[Publishing to DockerHub]]
 
 [[Publishing to Maven]]
