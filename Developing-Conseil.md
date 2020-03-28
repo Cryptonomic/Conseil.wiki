@@ -1,6 +1,40 @@
-# Developing Conseil (WIP)
+# Developing Conseil
 
 This page describes how you can, as a developer, add features to Conseil or debug issues with it. 
+
+## Branches
+
+For development, it's best to start with the `master` branch as new pull requests are merged directly to it.
+
+To debug an existing release, it's best to use the corresponding release tag from the [releases page](https://github.com/Cryptonomic/Conseil/releases).
+
+## Development Process
+
+You will need to set up a Postgres database and a Tezos node to run Conseil in order to make code changes or run a debugger. See [[Running Conseil]] for hints on how you can set them up.
+
+Once you make code changes, you can use SBT to compile the code:
+
+`sbt -J-Xss32m clean compile`
+
+To start Lorre, run this command:
+
+`env SBT_OPTS="-Dconfig.file={path to custom lorre config file}" && sbt "runLorre <network>"`
+
+Replace `<network>` with the blockchain network you want to run for, e.g. `mainnet`, `carthagenet` or `babylonnet`.
+
+To start Conseil, run this command:
+
+`env SBT_OPTS="-Dconfig.file={path to custom conseil config file}" && sbt "runConseil"`
+
+In IntelliJ IDEA, these can be set up easily as run configurations.
+
+### Changing the database schema
+
+If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
+
+`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "genSchema"`
+
+Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
 ## Technology Stack
 
@@ -27,22 +61,4 @@ You will need to be familiar with the Scala language and functional programming 
 * [Scalatest](http://www.scalatest.org) and [Scalamock](http://scalamock.org)
   * unit testing and mock/stub/dummies
 
-## Branches
 
-For development, it's best to start with the `master` branch as new pull requests are merged directly to it.
-
-To debug an existing release, it's best to use the corresponding release tag from the [releases page](https://github.com/Cryptonomic/Conseil/releases).
-
-## Database set-up
-
-The application expects to read and write from a database compatible with [Typesafe Slick](http://slick.lightbend.com/). One can either run against a database installed on the local system or, as described below, against a containerized database instance. In any case, the instructions in the 'Custom configurations' section below should be used to provide the correct database parameters to Conseil.
-
-### Using a database instance
-
-Cryptonomic uses Postgres for all its Conseil deployments. Once a Postgres database is set up, `sql/conseil.sql` can be used to set up the latest schema.
-
-If you are not using Postgres, the schema file might have to be updated to reflect the idiosyncrasies of the particular SQL dialect being used. Additionally you will probably need to generate the proper scala classes and update the codebase to use a different db-profile with Slick. To generate the code from a running up-to-date database you can run the sbt task from the project root:
-```bash
-env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "genSchema"
-```
-Look at the task output to know where the file has been generated.
