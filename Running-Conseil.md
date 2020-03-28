@@ -83,7 +83,7 @@ Alternatively, you can build your JAR file by following the instructions on Buil
 
 ### Run the JAR file
 
-You will need to create a configuration file. See [Configuring Conseil] for details. 
+You will need to create a configuration file. See [[Configuring Conseil]] for details. 
 
 To start the Lorre indexer:
 
