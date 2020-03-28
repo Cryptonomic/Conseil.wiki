@@ -51,7 +51,7 @@ Conseil Config:
 * API_PORT - Conseil API port, default: 80
 * API_KEY - Conseil API key, default: conseil
 
-Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See Configuring Conseil for details on building a config file. (TBD: Add this page to the wiki)
+Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See [[Configuring Conseil]] for details on building a config file. 
 
 To start the Lorre indexer run:
 
@@ -83,7 +83,7 @@ Alternatively, you can build your JAR file by following the instructions on Buil
 
 ### Run the JAR file
 
-You will need to create a configuration file. See Configuring Conseil for details. (TBD: Add this page to the wiki)
+You will need to create a configuration file. See [Configuring Conseil] for details. 
 
 To start the Lorre indexer:
 
