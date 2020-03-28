@@ -1,15 +1,15 @@
 # Querying for Tezos data
 
-In this walkthrough, we will use version two of the Conseil API to query for some Tezos `mainnet` blockchain data.
+In this walk-through, we will use the Conseil API to query for some Tezos `mainnet` blockchain data.
 
-You will need to either run your own Conseil instance or ask Cryptonomic for access to their `dev` instance going against the Tezos mainnet.
+If you don't have a running Conseil instance, you can either use [Nautilus Cloud](https://nautilus.cloud/) or run your using the instructions on [[Running Conseil]]. 
 
 URLs in this tutorial have these placeholders in them:
 - {{protocol}} - HTTP or HTTPS
 - {{hostname}} - Conseil hostname, e.g. `localhost`
 - {{port}} - Conseil port, e.g. `443` or `1337`
 
-All queries require an API key to work. You will either need to set an API key in your own Conseil instance or request one from Cryptonomic if you are using their server. In any case, an HTTP header called `apiKey` needs to be set with the value set to a valid API key. 
+All queries require an API key to work. You will either need an API key from either Nautilus Cloud or your own Conseil instance. In any case, an HTTP header called `apiKey` needs to be set with the value set to a valid API key. 
 
 Finally, all POST queries in this tutorial expect the `Content-Type` header to be set to `application/json`. 
 
@@ -35,7 +35,7 @@ Returned data:
 ]
 ```
 
-Great, Tezos is indeed supported!
+Great, Tezos is supported!
 
 ### Querying for networks
 
@@ -57,7 +57,7 @@ Returned data:
 ]
 ```
 
-Mainnet is also supported by this instance! Some other Conseil instances might support multiple networks.
+`mainnet` is also supported by this instance! Some other Conseil instances might support multiple networks.
 
 ### Querying for available entities
 
@@ -137,7 +137,7 @@ Returned data:
 ]
 ```
 
-So this means we can query for information about blocks, accounts, operation groups, operations and fees. 
+So this means we can query for information about blocks, accounts, operation groups, operations, fees and much more! 
 
 ### Getting attributes for entities
 
@@ -644,7 +644,7 @@ In the above query we
 - set a specific sort order
 - limited the returned results to 1,000 records.
 
-As it turns out, there were five delegation operations between blocks 10,000 and 12,000.
+As it turns out, there were ten delegation operations between blocks 10,000 and 12,000.
 
 ### Fetching the top ten accounts delegating to a specific baker
 
@@ -726,7 +726,7 @@ Returned results:
 ]
 ```
 
-So there we have it..there are some zero balance accounts delegating to this rather well-endowed baker!
+So there we have it..there are some well-endowed accounts delegating to this rather well-endowed baker!
 
 ## Conclusion
 
