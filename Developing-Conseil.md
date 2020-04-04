@@ -28,6 +28,16 @@ To start Conseil, run this command:
 
 In IntelliJ IDEA, these can be set up easily as run configurations.
 
+### Running tests
+
+Of course, you might want to test the code from time to time ;). From the project directory, run:
+
+`sbt test`
+
+There's currently no need to have a database running to run the tests. An embedded Postgres database instance will automatically be downloaded and used during testing. Please make sure you have the libpq5 package installed, otherwise some of the unit tests using the embedded database may fail. For Ubuntu the command is:
+
+`apt install libpq5`
+
 ### Changing the database schema
 
 If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
