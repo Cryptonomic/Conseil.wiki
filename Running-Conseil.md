@@ -8,7 +8,7 @@ Please visit the [releases page](https://github.com/Cryptonomic/Conseil/releases
 
 Conseil needs access to a [Postgres](https://www.postgresql.org/) database that is set up with the right schema. To view a SQL file with the right schema, see the file `sql/conseil.sql` in the git branch or tag you are using. 
 
-Conseil also needs access to a Tezos node to collect blockchain data. Instructions for running Tezos can be found on the [Tezos documentation site](http://doc.tzalpha.net/index.html). 
+Conseil also needs access to a Tezos node to collect blockchain data. See instructions for [[Running Tezos for Lorre]]. 
 
 Synchronizing Lorre from scratch, i.e. downloading all the blockchain data into the database, can take a very long time. We therefore recommend using the database dumps we provide on the [releases page](https://github.com/Cryptonomic/Conseil/releases). These dumps can be applied to your Postgres database using the [pg_restore](https://www.postgresql.org/docs/10/app-pgrestore.html) tool.
 
