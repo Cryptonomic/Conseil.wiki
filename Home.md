@@ -18,6 +18,8 @@ Conseil consists of two processes:
 
 [[Developing Conseil]]
 
+[[REST API]]
+
 # Usage Guides
 
 [[Tutorial:-Querying-for-Tezos-data]]
