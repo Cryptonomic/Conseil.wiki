@@ -28,6 +28,8 @@ Conseil consists of two processes:
 
 # Developer Guides
 
+[[Metadata overrides]]
+
 [[Environment configuration]]
 
 [[Publishing to DockerHub]]
