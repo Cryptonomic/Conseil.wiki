@@ -7,6 +7,7 @@ Here we collect the most relevant:
  * `LORRE_BIG_MAPS_LOG_LEVEL` - will change the log-level used to output messages from the BigMapsOperations.  
    Generally set to `OFF`, turning the log to `DEBUG` will show a much more detailed description of what will be done for each block's operations involving storage of big maps data.  
    This comes handy, e.g., to gain additional insight of what's happening in case of Lorre sync failures on one of the infra environments, requiring a simpler env change to turn on detailed logging.
-
+ * `ASYNC_LOG_LEVEL` - Changes log level of the Conseil/Lorre. Default `INFO`
+ * `JSON_LOG_LEVEL` - Changes log level in JSON format for Conseil/Lorre. Default `OFF`
 
 
