@@ -38,6 +38,32 @@ There's currently no need to have a database running to run the tests. An embedd
 
 `apt install libpq5`
 
+### Smoke tests
+
+We have a rough version of automated smoke tests that can be run to check that any refactor won't break any part of the system.
+
+The whole regression run would first download all data in a local db using the indexer, against a conventionally chosen tezos network and node.
+The indexing will only fetch a limited number of blocks, to make the operation reasonably fast. Using a local tezos node instance can obviously speed up the process.
+After finishing the indexing, a conseil api server will start and a few chosen endpoints will be tested with specific inputs, and checked for expected outputs.
+
+If working only on the api part, you might want to keep the data persisted in the db, without indexing it multiple times, this can be done, based on the arguments passed to the command line.
+
+To run the regression:
+```sh
+sbt 'it:run [path-to-conf-file] [tezos-network]'
+```
+
+Both arguments are optional
+ * `path-to-conf-file` should point to the application configuration file used, where you need to define how to connect to a database, how to reach a tezos network node as needed, and which are the apiKeys to be used by the api server.  
+   If not provided, a defaut will be used, as printed on the console output.
+ * `tezos-network` should be one of the networks defined in the previous configuration file (so you need to necessarily pass the previous argument to use this), and it's used to identify where to fetch the tezos data to index.  
+   If not provided, the indexing part will be skipped, checking the conseil api against data already available in the db.
+
+To summarize you can call it with
+ * no arguments: no indexing will be done and a default name for the configuration file will be used
+ * config path only: no indexing will be done and the specified configuration will be used
+ * both arguments: the node will be indexed and the specified configuration file will be used
+
 ### Changing the database schema
 
 If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
