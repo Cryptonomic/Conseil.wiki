@@ -2,7 +2,7 @@
 
 Metadata enables dynamic querying of data sources provided by Conseil and allows for chain-agnostic UIs, like Arronax, to be built while still providing a high level of specialization. Some of the metadata override keys are helpful for query construction, but a large number of them exist for rendering.
 
-In addition to the metadata derived from the schema, it's possible to extend and override it. This information is stored in configuration files inside `/src/main/resources/metadata/` which are referenced from `/src/main/resources/metadata.conf` that is itself included from `src/main/resources/reference.conf`. Metadata hierarchy is platform/network/entity/attribute, different options are available at each level.
+In addition to the metadata derived from the schema, it's possible to extend and override it. This information is stored in configuration files inside `conseil-api/src/main/resources/metadata/` which are referenced from `conseil-api/src/main/resources/metadata.conf` that is itself included from `conseil-api/src/main/resources/application.conf`. Metadata hierarchy is platform/network/entity/attribute, different options are available at each level.
 
 Note the naming convention in this file. Hyphenated keys become camel-cased when presented via the metadata service in JSON format. For example `display-name` in the config file appears as `displayName` in the JSON response.
 
