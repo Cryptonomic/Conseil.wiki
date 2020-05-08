@@ -28,6 +28,6 @@ sbt clean assembly -J-Xss32m
 
 This will clean any existing local artefacts, compile the project, and create a [fat JAR](https://stackoverflow.com/questions/19150811/what-is-a-fat-jar) with the runnable application, including all its dependencies.
 
-You can now copy the outputted `conseil.jar` file to a location of your choice.
+You can now copy the outputted `conseil-api.jar`, `conseil-lorre.jar` or `conseil-lorre-schema.jar` depends on which component you want to run, to a location of your choice.
 
 See [[Running Conseil]] for instructions on how to run Conseil and Lorre using this JAR file. 
