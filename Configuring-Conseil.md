@@ -4,21 +4,21 @@ Conseil and Lorre need to be configured correctly or they won't run at all.
 
 ## Basic Configuration
 
-In the repository the file `src/main/resources/reference.conf` contains all application configuration items. Most of the default values should suffice for everyone. However, you will need to use a custom configuration file which will override `reference.conf` with the particular details of your deployment.
+In the repository the file `conseil-common/src/main/resources/reference.conf` contains common configuration items. Configuration for specific applications can be found in relevant modules (`conseil-api/src/main/resources/application.conf` and `conseil-lorre/src/main/resources/application.conf`). Most of the default values should suffice for everyone. However, you will need to use a custom configuration file which will override `reference.conf` and `application.conf` with the particular details of your own deployment.
 
 In most cases, you can create a config file of your own along this pattern:
 
 ```
-conseil: {
+conseil {
   hostname: "0.0.0.0"
   port: 1337
 }
 
-platforms: {
-  tezos: {
+platforms {
+  tezos {
     #Replace this with the name of the Tezos network you want to use
-    mainnet : { 
-      node: {
+    mainnet { 
+      node {
         #Replace the below entries with the address of your Tezos node
         protocol: "http",
         hostname: "localhost",
@@ -29,10 +29,13 @@ platforms: {
   }
 }
 
-conseil: {
- db: {
+conseil {
+ hostname: "0.0.0.0"
+ port: 1337
+
+ db {
   dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
-  properties = {
+  properties {
     # Replace the below lines with details of your database configured with the Conseil database schema
     databaseName = "conseil"
     user = "myuser"
@@ -44,7 +47,7 @@ conseil: {
 }
 ```
 
-See the comments in the extract above for values which you will need to customize. This file will pull in defaults from `reference.conf` and only override the settings mentioned in it. 
+See the comments in the extract above for values which you will need to customize. This file will pull in defaults from `reference.conf` and `application.conf` and only override the settings mentioned in it.
 
 Once you are satisfied with the file you can use it for [[Running Conseil]]. 
 
@@ -82,19 +85,18 @@ lorre {
 akka {
 
   # custom host pool for akka-http client connections used for streaming request/responses
-  # tune the configuration based on load-handling capability of tezos nodes
+  # tune the configuration based on load-handling capability of blockchain nodes
   # refer to host-connection-pool section in
   # https://doc.akka.io/docs/akka-http/current/configuration.html
   # for available properties and their meaning
   #
   # The current configuration is based on local benchmarking against zeronet
-  # To improve or check it, look at the tech.cryptonomic.conseil.NodeStreamingBenchmark app
   # On the streaming http client pool we expect a max of:
   #   30 connections x
   #    7 requests/conn ~=
   #  210 ongoing requests at each moment
   # The pipelining on each connection might slow down for slow responses, but they should be rare
-  tezos-streaming-client {
+  streaming-client {
     max-connections: 30
     # The 2048 limit is thus overestimated by a factor of roughly 10x, to allow room for
     # reuse of the same pool from different threads at the same time, up to that factor
@@ -106,25 +108,27 @@ akka {
     response-entity-subscription-timeout: 5 seconds
   }
 
-  # this is essentially available to enable composition of database operations
-  # current configuration is based upon the default-blocking-io-dispatcher in akka
-  tezos-dispatcher {
-    type: "Dispatcher"
-    executor: "thread-pool-executor"
-    throughput: 1
-
-    thread-pool-executor {
-      fixed-pool-size: 16
-    }
-  }
-
   # akka-http-caching config described here:
   # https://doc.akka.io/docs/akka-http/current/common/caching.html#frequency-biased-lfu-cache
-  http.caching.lfu-cache {
-    max-capacity: 500
-    initial-capacity: 100
-    time-to-live: 5 minutes
-    time-to-idle: 3 minutes
+  http {
+    # this is essentially available to enable composition of database operations
+    # current configuration is based upon the default-blocking-io-dispatcher in akka
+    dispatcher {
+      type: "Dispatcher"
+      executor: "thread-pool-executor"
+      throughput: 1
+
+      thread-pool-executor {
+        fixed-pool-size: 16
+      }
+    }
+
+    caching.lfu-cache {
+      max-capacity: 500
+      initial-capacity: 100
+      time-to-live: 5 minutes
+      time-to-idle: 3 minutes
+    }
   }
 }
 ```
