@@ -58,19 +58,19 @@ Or, you can use your own config file, in which case specify the environment vari
 To start the Lorre indexer run:
 
 ```
-docker run conseil lorre
+docker run conseil conseil-lorre
 ```
 
 To start the Conseil API run: 
 
 ```
-docker run conseil conseil
+docker run conseil conseil-api
 ```
 
 To run container with environment variables stated before you can use `-e` parameter, for example:
 
 ```
-docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 conseil lorre 
+docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 conseil conseil-lorre 
 ```
 
 ## Running a JAR file
@@ -89,9 +89,9 @@ You will need to create a configuration file. See [[Configuring Conseil]] for de
 
 To start the Lorre indexer:
 
-`java -jar test.jar tech.cryptonomic.conseil.Conseil -Dconfig.file=conseil.conf`
+`java -jar conseil-lorre.jar tech.cryptonomic.conseil.lorre.Lorre -Dconfig.file=conseil.conf`
 
 To start the Conseil API:
 
-`java -jar test.jar tech.cryptonomic.conseil.Conseil -Dconfig.file=conseil.conf`
+`java -jar conseil-api.jar tech.cryptonomic.conseil.api.Conseil -Dconfig.file=conseil.conf`
 
