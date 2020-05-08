@@ -35,15 +35,15 @@ On a development server the result might be this:
 
 ```json
 [{
-    "name": "zeronet",
-    "displayName": "Zeronet",
+    "name": "carthagenet",
+    "displayName": "Carthagenet",
     "platform": "tezos",
-    "network": "zeronet"
+    "network": "carnet"
 }, {
-    "name": "alphanet",
-    "displayName": "Alphanet",
+    "name": "mainnet",
+    "displayName": "Mainnet",
     "platform": "tezos",
-    "network": "alphanet"
+    "network": "mainnet"
 }]
 ```
 
@@ -52,7 +52,7 @@ On a development server the result might be this:
 Taking again the `name` property from one of the network results, we can list the entities available for that network.
 
 ```bash
-curl --request GET --header 'apiKey: <API key>' --url '<conseil-host>/v2/metadata/tezos/alphanet/entities'
+curl --request GET --header 'apiKey: <API key>' --url '<conseil-host>/v2/metadata/tezos/mainnet/entities'
 ```
 
 With the following sample result.
@@ -103,14 +103,14 @@ With the following sample result.
 
 The `count` property above contains the number of records for a particular entity.
 
-Keep in mind that not all of the entities provided in that list map directly to on-chain entities on Tezos alphanet. Conseil may provide custom pre-processed data for convenience. In this example the `fees` is one such entity that contains moving averages for operation fees in Tezos.
+Keep in mind that not all of the entities provided in that list map directly to on-chain entities on Tezos mainnet. Conseil may provide custom pre-processed data for convenience. In this example the `fees` is one such entity that contains moving averages for operation fees in Tezos.
 
 #### Attributes
 
 Using the results from the `entities` call, we can get details of their composition.
 
 ```bash
-curl --request GET --header 'apiKey: hooman' --url '<conseil-host>/v2/metadata/tezos/alphanet/accounts/attributes'
+curl --request GET --header 'apiKey: hooman' --url '<conseil-host>/v2/metadata/tezos/mainnet/accounts/attributes'
 ```
 
 ```json
@@ -191,7 +191,7 @@ Using the information above it is possible to make intelligent decisions about h
 Finally for low-cardinality fields it is possible to get a list of distinct values to populate the drop-down lists mentioned above for example.
 
 ```bash
-curl --request GET --header 'apiKey: <API key>' --url '<conseil-host>/v2/metadata/tezos/alphanet/operations/kind'
+curl --request GET --header 'apiKey: <API key>' --url '<conseil-host>/v2/metadata/tezos/mainnet/operations/kind'
 ```
 
 These are the operation types this particular Conseil instance has seen since start.
@@ -205,7 +205,7 @@ These are the operation types this particular Conseil instance has seen since st
 It is possible to get values for high-cardinality properties with a prefix. In this example we get all `accounts.manager` values starting with "KT1".
 
 ```bash
-curl --request GET --header 'apiKey: <API key>' --url 'https://conseil-dev.cryptonomic-infra.tech:443/v2/metadata/tezos/alphanet/accounts/manager/KT1'
+curl --request GET --header 'apiKey: <API key>' --url 'https://conseil-dev.cryptonomic-infra.tech:443/v2/metadata/tezos/mainnet/accounts/manager/KT1'
 ```
 
 ```json
@@ -230,10 +230,10 @@ The most basic query has the following JSON structure.
 }
 ```
 
-This will return five items without any filtering for some entity. Note that the query does not specify which entity is being requested. If this is sent to `/v2/data/tezos/alphanet/blocks`, it will return five rows with all the fields available in the blocks entity.
+This will return five items without any filtering for some entity. Note that the query does not specify which entity is being requested. If this is sent to `/v2/data/tezos/mainnet/blocks`, it will return five rows with all the fields available in the blocks entity.
 
 ```bash
-curl -d '{ "fields": [], "predicates": [], "limit": 5 }' -H 'Content-Type: application/json' -H 'apiKey: <API key>' -X POST '<conseil-host>/v2/data/tezos/alphanet/blocks/'
+curl -d '{ "fields": [], "predicates": [], "limit": 5 }' -H 'Content-Type: application/json' -H 'apiKey: <API key>' -X POST '<conseil-host>/v2/data/tezos/mainnet/blocks/'
 ```
 
 The query grammar allows for some fine-grained data extraction.
