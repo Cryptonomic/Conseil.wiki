@@ -24,7 +24,7 @@ Replace `<network>` with the blockchain network you want to run for, e.g. `mainn
 
 To start Conseil, run this command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom conseil config file}" && sbt "runConseil"`
+`env SBT_OPTS="-Dconfig.file={path to custom conseil config file}" && sbt "runApi"`
 
 In IntelliJ IDEA, these can be set up easily as run configurations.
 
@@ -68,7 +68,7 @@ To summarize you can call it with
 
 If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "genSchema"`
+`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "runLorreSchema"`
 
 Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
