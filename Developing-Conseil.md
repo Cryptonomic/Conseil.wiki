@@ -54,7 +54,7 @@ If working only on the api part, you might want to keep the data persisted in th
 
 To run the regression:
 ```sh
-sbt 'smokeTests:run [path-to-conf-file] [network]'
+sbt 'runSmokeTests [path-to-conf-file] [network]'
 ```
 
 Both arguments are optional
