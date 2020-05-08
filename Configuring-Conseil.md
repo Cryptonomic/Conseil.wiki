@@ -8,7 +8,7 @@ In the repository the file `conseil-common/src/main/resources/reference.conf` co
 
 In most cases, you can create a config file of your own along this pattern:
 
-```json
+```yaml
 conseil {
   hostname: "0.0.0.0"
   port: 1337
@@ -57,7 +57,7 @@ Once you are satisfied with the file you can use it for [[Running Conseil]].
 
 You might want to override, _only after careful testing_, part of the following configuration entries
 
-```json
+```yaml
 # Runtime settings for Conseil server
 conseil {
   hostname: "0.0.0.0"
@@ -137,7 +137,7 @@ In addition to that, both `lorre.db` and `conseil.db` allows finer configuration
 
 An example of an SSL remote connection might look like
 
-```json
+```yaml
 lorre.db {
   dataSourceClass: "org.postgresql.ds.PGSimpleDataSource"
   properties {
@@ -168,7 +168,7 @@ Currently we only support one type of event, namely
 The configuration entry specifies, for the running Lorre instance, after which levels such "refresh" is needed, and allows to define a regular expression pattern to select only part of the accounts' hashes.
 
 It will look like the following excerpt
-```json
+```yaml
 lorre.chainEvents: [
   {
     type: accountsRefresh,
