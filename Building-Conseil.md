@@ -26,8 +26,8 @@ After cloning the Conseil git repo and switching to your desired tag or branch, 
 sbt clean assembly -J-Xss32m
 ```
 
-This will clean any existing local artefacts, compile the project, and create a [fat JAR](https://stackoverflow.com/questions/19150811/what-is-a-fat-jar) with the runnable application, including all its dependencies.
+This will clean any existing local artefacts, compile the project, and create several [fat JARs](https://stackoverflow.com/questions/19150811/what-is-a-fat-jar) with the runnable application modules, including all needed dependencies.
 
-You can now copy the outputted `conseil-api.jar`, `conseil-lorre.jar` or `conseil-lorre-schema.jar` depends on which component you want to run, to a location of your choice.
+You can now copy the outputted `conseil-api.jar`, `conseil-lorre.jar`, depending on which component you want to run, from the system `/tmp` folder to a location of your choice.
 
 See [[Running Conseil]] for instructions on how to run Conseil and Lorre using this JAR file. 
