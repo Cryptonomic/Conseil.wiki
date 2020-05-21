@@ -18,9 +18,9 @@ Once you make code changes, you can use SBT to compile the code:
 
 To start Lorre, run this command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom lorre config file}" && sbt "runLorre <network>"`
+`env SBT_OPTS="-Dconfig.file={path to custom lorre config file}" && sbt "runLorre <platform> <network>"`
 
-Replace `<network>` with the blockchain network you want to run for, e.g. `mainnet`, `carthagenet` or `babylonnet`.
+Replace `<platform>` with blockchain platform you want to run for, e.g. `tezos` and `<network>` with the corresponding network for blockchain you choose, e.g. `mainnet`, `carthagenet` or `babylonnet`.
 
 To start Conseil, run this command:
 
@@ -54,17 +54,20 @@ If working only on the api part, you might want to keep the data persisted in th
 
 To run the regression:
 ```sh
-sbt 'runSmokeTests [path-to-conf-file] [network]'
+sbt 'runSmokeTests [platform] [network] [path-to-conf-file]'
 ```
 
-Both arguments are optional
+Required arguments:
+* `platform` should be one of the platform supported by Conseil. Based on this, specific implementation of smoke-test will be chosen.
+
+Optional arguments:
  * `path-to-conf-file` should point to the application configuration file used, where you need to define how to connect to a database, how to reach a blockchain network node as needed, and which are the apiKeys to be used by the api server.  
    If not provided, a defaut will be used, as printed on the console output.
  * `network` should be one of the networks defined in the previous configuration file (so you need to necessarily pass the previous argument to use this), and it's used to identify where to fetch the blockchain data to index.  
    If not provided, the indexing part will be skipped, checking the conseil api against data already available in the db.
 
 To summarize you can call it with
- * no arguments: no indexing will be done and a default name for the configuration file will be used
+ * platform only: no indexing will be done and a default name for the configuration file will be used
  * config path only: no indexing will be done and the specified configuration will be used
  * both arguments: the node will be indexed and the specified configuration file will be used
 
