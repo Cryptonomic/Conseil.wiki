@@ -48,6 +48,7 @@ Tezos Node Config:
 * XTZ_Prefix - prefix for api calls, default: ""
 * XTZ_Port - default 8732
 * XTZ_Network - default mainnet
+* XTZ_Platform - default tezos
 
 Conseil Config:
 * API_PORT - Conseil API port, default: 80
