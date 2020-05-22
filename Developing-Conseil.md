@@ -75,7 +75,7 @@ To summarize you can call it with
 
 If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "runLorreSchema"`
+`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "runSchema"`
 
 Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
