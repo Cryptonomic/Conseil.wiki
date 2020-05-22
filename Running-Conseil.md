@@ -90,9 +90,9 @@ You will need to create a configuration file. See [[Configuring Conseil]] for de
 
 To start the Lorre indexer:
 
-`java -jar conseil-lorre.jar tech.cryptonomic.conseil.lorre.Lorre -Dconfig.file=conseil.conf`
+`java -Dconfig.file=conseil.conf -jar conseil-lorre.jar <platform> <network>`
 
 To start the Conseil API:
 
-`java -jar conseil-api.jar tech.cryptonomic.conseil.api.Conseil -Dconfig.file=conseil.conf`
+`java -Dconfig.file=conseil.conf -jar conseil-api.jar`
 
