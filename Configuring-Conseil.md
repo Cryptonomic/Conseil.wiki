@@ -154,6 +154,28 @@ lorre.db {
   maxConnections: 10
 }
 ```
+### Smart-contracts support
+#### Tezos Name Service
+
+Conseil support a so called TNS contract to define alternative, more memorable names, to associate with any one traditional account address.
+
+The support will automatically update the names defined by the TNS on-chain to expose them via the Rest API.
+
+To enable such support an extra configuration entry is required on the custom conseil-lorre.conf used to run the indexer, as in the following illustrative example:
+
+```yaml
+tns {
+  carthagenet {           # the tezos network where the contract is deployed
+    name: "My TNS"        # a descriptive name
+    contractType: "TNS"   # identifies the type of service
+    accountId: "KT1A56kL3haAxDwg6XycsBejoHb5Ubb9XVCT" # the address for the TNS contract
+  }
+}
+```
+
+With proper configuration, the names will be eventually available as "Tezos Names" entities on the API.
+
+Currently we only support such service for Tezos blockchain.
 
 ### Chain's "one-off" events handling
 
