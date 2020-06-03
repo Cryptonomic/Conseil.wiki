@@ -8,7 +8,41 @@ Here we collect the most relevant:
    Generally set to `INFO`, turning the log to `DEBUG` will show a much more detailed description of what will be done for each block's operations involving storage of big maps data.  
    This comes handy, e.g., to gain additional insight of what's happening in case of Lorre sync failures on one of the infra environments, requiring a simpler env change to turn on detailed logging.
  * `LORRE_TNS_LOG_LEVEL` - essentially the same as for BIG_MAPS but used to log descriptions of operations related to the TNS contract. (see also [TNS configuration](https://github.com/Cryptonomic/Conseil/wiki/Configuring-Conseil#tezos-name-service))
- * `ASYNC_LOG_LEVEL` - Changes log level of the Conseil/Lorre. Default `INFO`
- * `JSON_LOG_LEVEL` - Changes log level in JSON format for Conseil/Lorre. Default `OFF`
-
+ * `ASYNC_LOG_LEVEL` - Changes log level of the Conseil/Lorre. Default `INFO`. Example log format:
+```
+15:06:56.071 [conseil-system-akka.actor.default-dispatcher-4] INFO  com.zaxxer.hikari.HikariDataSource   - conseil.db - Starting...
+```
+ * `JSON_LOG_LEVEL` - Changes log level in JSON format for Conseil/Lorre. Default `OFF`. It provides additional logs for requests in the following format:
+```json
+{
+	"@timestamp": "2020-06-03T15:09:15.246+02:00",
+	"@version": "1",
+	"message": "HTTP request",
+	"logger_name": "tech.cryptonomic.conseil.api.directives.RecordingDirectives",
+	"thread_name": "conseil-system-akka.actor.default-dispatcher-16",
+	"level": "INFO",
+	"level_value": 20000,
+	"path": "/v2/data/tezos/mainnet/blocks",
+	"apiVersion": "v2",
+	"apiKey": "",
+	"requestBody": "{\"fields\":[],\"predicates\":[],\"orderBy\":[{\"field\":\"timestamp\",\"direction\":\"desc\"}],\"aggregation\":[],\"limit\":1}",
+	"responseTime": "40014850",
+	"clientIp": "unknown",
+	"httpMethod": "POST",
+	"responseCode": "200"
+}
+```
+Additionally regular logs are also printed in the JSON format:
+```json
+{
+	"@timestamp": "2020-06-03T15:06:56.071+02:00",
+	"@version": "1",
+	"message": "conseil.db - Starting...",
+	"logger_name": "com.zaxxer.hikari.HikariDataSource",
+	"thread_name": "conseil-system-akka.actor.default-dispatcher-4",
+	"level": "INFO",
+	"level_value": 20000
+}
+```
+Important note, single JSON log is written in one line, so it's not formatted as well as in the example. 
 
