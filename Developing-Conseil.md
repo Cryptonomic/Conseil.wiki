@@ -75,7 +75,9 @@ To summarize you can call it with
 
 If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "runSchema"`
+`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "genSchema"`
+
+This will generate a `Tables.scala` in a directory specified by the output of the command that you can use to replace the one in `Conseil-common/src/main/scala/tech.cryptonomic.conseil/tezos`
 
 Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
