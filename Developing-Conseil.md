@@ -81,6 +81,8 @@ This will generate a `Tables.scala` in a directory specified by the output of th
 
 Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
+After you've built the changes, you need to format the project once again using `sbt scalafmt` and you're done!
+
 ## Technology Stack
 
 You will need to be familiar with the Scala language and functional programming techniques in general in order to work with Conseil code. This are the main libraries used throughout the project are:
