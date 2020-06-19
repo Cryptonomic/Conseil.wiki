@@ -9,6 +9,8 @@ In the repository the file `conseil-common/src/main/resources/reference.conf` co
 In most cases, you can create a config file of your own along this pattern:
 
 ```yaml
+include required(classpath("developer.conf"))
+
 conseil {
   hostname: "0.0.0.0"
   port: 1337
@@ -45,6 +47,8 @@ conseil {
   numThreads = 20
   maxConnections = 20
 }
+
+lorre.db = ${conseil.db}
 ```
 
 See the comments in the extract above for values which you will need to customize. This file will pull in defaults from `reference.conf` and `application.conf` and only override the settings mentioned in it.
