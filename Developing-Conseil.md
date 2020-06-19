@@ -22,6 +22,8 @@ To start Lorre, run this command:
 
 Replace `<platform>` with blockchain platform you want to run for, e.g. `tezos` and `<network>` with the corresponding network for blockchain you choose, e.g. `mainnet`, `carthagenet` or `babylonnet`.
 
+Instructions for putting together a config file can be found at [[Configuring Conseil]]
+
 To start Conseil, run this command:
 
 `env SBT_OPTS="-Dconfig.file={path to custom conseil config file}" && sbt "runApi"`
