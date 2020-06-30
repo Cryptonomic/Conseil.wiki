@@ -19,9 +19,9 @@ Synchronizing Lorre from scratch, i.e. downloading all the blockchain data into 
 Conseil is available from [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil). This is the recommended option if you want to use an official release.
 
 
-You can pull docker image with:
+You can pull the latest docker image with:
 ```
-docker pull cryptonomictech/conseil:0.2013.0022
+docker pull cryptonomictech/conseil:latest
 ```
 You can find available tags on our [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil/tags) page.
 
