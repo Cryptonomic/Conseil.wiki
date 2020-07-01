@@ -12,18 +12,69 @@ Conseil also needs access to a Tezos node to collect blockchain data. See instru
 
 Synchronizing Lorre from scratch, i.e. downloading all the blockchain data into the database, can take a very long time. We therefore recommend using the database dumps we provide on the [releases page](https://github.com/Cryptonomic/Conseil/releases). These dumps can be applied to your Postgres database using the [pg_restore](https://www.postgresql.org/docs/10/app-pgrestore.html) tool.
 
-## Run using Docker
+
+
+## Run using Docker - instructions for latest release branch
+
+Working `docker-compose.yml` file for running Conseil and Lorre from DockerHub can be found here:  
+
+https://github.com/Cryptonomic/Conseil/blob/2020-june-release-23/docker/docker-compose.yml
 
 ### Fetching an image from DockerHub
 
 Conseil is available from [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil). This is the recommended option if you want to use an official release.
-
 
 You can pull the latest docker image with:
 ```
 docker pull cryptonomictech/conseil:latest
 ```
 You can find available tags on our [dockerhub](https://hub.docker.com/r/cryptonomictech/conseil/tags) page.
+
+### Running the Docker image
+
+The container can be configured using the following environment variables:
+
+Database Config:
+* DB_Host - default: db
+* DB_User - default: user
+* DB_Password - default: password
+* DB_Database: default: conseil
+
+Tezos Node Config:
+* XTZ_Scheme - http or https, default : http
+* XTZ_Host - default: node
+* XTZ_Prefix - prefix for api calls, default: ""
+* XTZ_Port - default 8732
+* XTZ_Network - default mainnet
+* XTZ_Platform - default tezos
+
+Conseil Config:
+* API_PORT - Conseil API port, default: 80
+* API_KEY - Conseil API key, default: conseil
+
+Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See [[Configuring Conseil]] for details on building a config file. 
+
+To start the Lorre indexer run:
+
+```
+docker run cryptonomictech/conseil:latest lorre
+```
+
+To start the Conseil API run: 
+
+```
+docker run cryptonomictech/conseil:latest conseil
+```
+
+To run container with environment variables stated before you can use `-e` parameter, for example:
+
+```
+docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 cryptonomictech/conseil:latest conseil 
+```
+
+
+## Run using Docker - instructions for `master` branch
+
 
 ### Building your own image
 
