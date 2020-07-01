@@ -72,6 +72,8 @@ To run container with environment variables stated before you can use `-e` param
 docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 cryptonomictech/conseil:latest conseil 
 ```
 
+Depending on the flags you pass in, you may want to start the container with the `--network="host"` flag in order to make sure Conseil can access Postgres, and the Tezos node.
+
 
 ## Run using Docker - instructions for `master` branch
 
