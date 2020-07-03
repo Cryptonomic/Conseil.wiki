@@ -4,7 +4,7 @@ Conseil and Lorre need to be configured correctly or they won't run at all.
 
 ## Basic Configuration
 
-In the repository the file `conseil-common/src/main/resources/reference.conf` contains common configuration items. Configuration for specific applications can be found in relevant modules (`conseil-api/src/main/resources/application.conf` and `conseil-lorre/src/main/resources/application.conf`). Most of the default values should suffice for everyone. However, you will need to use a custom configuration file which will override `reference.conf` and `application.conf` with the particular details of your own deployment.
+In the repository the file `conseil-common/src/main/resources/reference.conf` contains common configuration items. Configuration for specific applications can be found in relevant modules ([`conseil-api/src/main/resources/application.conf`](https://github.com/Cryptonomic/Conseil/blob/master/conseil-api/src/main/resources/application.conf) and `conseil-lorre/src/main/resources/application.conf`). Most of the default values should suffice for everyone. However, you will need to use a custom configuration file which will override `reference.conf` and `application.conf` with the particular details of your own deployment.
 
 In most cases, you can create a config file of your own along this pattern:
 
