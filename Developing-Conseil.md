@@ -75,15 +75,25 @@ To summarize you can call it with
 
 ### Changing the database schema
 
-If you want to make any database schema changes, you will first have to make them manually in within your Postgres database. After that, you must regenerate the table definitions in the code using this SBT command:
+If you want to make any database schema changes, you will first have to make them manually in your Postgres database. After that, you can regenerate the table definitions in the code using this SBT command:
 
-`env SBT_OPTS="-Dconfig.file={path to custom config file}" && sbt "genSchema"`
+`sbt "runSchema [configuration file]"`
 
-This will generate a `Tables.scala` in a directory specified by the output of the command that you can use to replace the one in `Conseil-common/src/main/scala/tech.cryptonomic.conseil/tezos`
+If no `configuration file` path is passed, defaults will be used to identify the running database instance to use, as defined in the provided `docker-compose.yml` file in the root of the project.
+
+You can customize any database configuration parameter used for generation by providing your file and passing the path in the command.
+
+An helpful message should be printed if you run the tool with no param, to guide you with proper configuration options.
+
+Running the sbt task will generate one or more `Tables.scala` source files, in a directory reported by the output of the command.
+
+You can replace the corresponding ones in `Conseil-common/src/main/scala/tech/cryptonomic/conseil/<chain>` (where `chain` is the name of the specific database model for the blockchain at hand: e.g. `tezos`, `bitcoin`). The chain is selected by the naming of different database schemas available on the definition file (`conseil.sql`), where entities from different namespaces will end up in different source files.
 
 Don't forget to save your schema changes in `sql/conseil.sql` before making any pull requests!
 
 After you've built the changes, you need to format the project once again using `sbt scalafmt` and you're done!
+
+Please refrain from manually changing the slick models generated files. Manual changes are error-prone and most importantly hard to evolve when another change needs be made and the generation tool could come useful, if not for the fact that it would overwrite any custom work done to the files.
 
 ## Technology Stack
 
