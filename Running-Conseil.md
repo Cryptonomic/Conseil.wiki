@@ -8,7 +8,7 @@ Please visit the [releases page](https://github.com/Cryptonomic/Conseil/releases
 
 Conseil needs access to a [Postgres](https://www.postgresql.org/) database that is set up with the right schema. To view a SQL file with the right schema, see the file `sql/conseil.sql` in the git branch or tag you are using. 
 
-Make sure that you apply the schema found in `sql/conseil.sql` to the database. Conseil won't work without it!
+_**Make sure that you apply the schema found in `sql/conseil.sql` to the database. Conseil won't work without it!**_
 
 Conseil also needs access to a Tezos node to collect blockchain data. See instructions for [[Running Tezos for Lorre]]. 
 
