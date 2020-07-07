@@ -24,7 +24,7 @@ Conseil consists of two processes:
 
 [[Tutorial:-Querying-for-Tezos-data]]
 
-[[Table and Field Descriptions]]
+[Table and Field Descriptions](https://docs.google.com/spreadsheets/d/1om9dKKwb4gO7hMKfberq5Iy0-el_oOYJXJurSAjyBoI/edit?usp=sharing)
 
 # Developer Guides
 
