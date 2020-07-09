@@ -91,25 +91,39 @@ docker build -t conseil .
 
 The container can be configured using the following environment variables:
 
-Database Config:
-* DB_Host - default: db
-* DB_User - default: user
-* DB_Password - default: password
-* DB_Database: default: conseil
-
 Tezos Node Config:
-* XTZ_Scheme - http or https, default : http
-* XTZ_Host - default: node
-* XTZ_Prefix - prefix for api calls, default: ""
-* XTZ_Port - default 8732
-* XTZ_Network - default mainnet
-* XTZ_Platform - default tezos
+* CONSEIL_XTZ_NETWORK           - default zeronet
+* CONSEIL_XTZ_ENABLED           - default false
+* CONSEIL_XTZ_NODE_PROTOCOL     - default https
+* CONSEIL_XTZ_NODE_HOSTNAME     - default nautilus.cryptonomic.tech
+* CONSEIL_XTZ_NODE_PORT         - default 8732
+* CONSEIL_XTZ_NODE_PATH_PREFIX  - default tezos/zeronet/
 
-Conseil Config:
-* API_PORT - Conseil API port, default: 80
-* API_KEY - Conseil API key, default: conseil
+Bitcoin Node Config:
+* CONSEIL_BTC_NETWORK - default mainnet
+* CONSEIL_BTC_ENABLED - default false
 
-Or, you can use your own config file, in which case specify the environment variable `CONFIG` with the path to your file. See [[Configuring Conseil]] for details on building a config file. 
+Conseil Api db:
+* CONSEIL_API_DB_NAME     - default conseil
+* CONSEIL_API_DB_USER     - default foo
+* CONSEIL_API_DB_PASSWORD - default bar
+* CONSEIL_API_DB_URL      - default jdbc:postgresql://localhost:5432/postgres
+
+Conseil Api:
+* CONSEIL_API_HOSTNAME         - default 0.0.0.0
+* CONSEIL_API_PORT             - default 1337
+* CONSEIL_API_KEY              - required
+* CONSEIL_API_ALLOW_BLANK_KEYS - default false
+Conseil Lorre:
+* CONSEIL_LORRE_DB_NAME     - default conseil
+* CONSEIL_LORRE_DB_USER     - default foo
+* CONSEIL_LORRE_DB_PASSWORD - default bar
+* CONSEIL_LORRE_DB_URL      - default jdbc:postgresql://localhost:5432/postgres
+
+JVM Config:
+* JVM_XMX - recommended -Xmx4G
+
+Or, you can use your own config file, in which case specify the environment variable `CONFIG_PATH` with the path to your file. See [[Configuring Conseil]] for details on building a config file. 
 
 To start the Lorre indexer run:
 
@@ -126,7 +140,7 @@ docker run conseil conseil-api
 To run container with environment variables stated before you can use `-e` parameter, for example:
 
 ```
-docker run -e XTZ_Host=tezos.example.node.com -e XTZ_Port=443 conseil conseil-lorre 
+docker run -e CONSEIL_XTZ_NODE_HOSTNAME =tezos.example.node.com -e CONSEIL_XTZ_NODE_PORT =443 conseil conseil-lorre 
 ```
 
 ## Running a JAR file
