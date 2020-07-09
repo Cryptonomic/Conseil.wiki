@@ -114,6 +114,7 @@ Conseil Api:
 * CONSEIL_API_PORT             - default 1337
 * CONSEIL_API_KEY              - required
 * CONSEIL_API_ALLOW_BLANK_KEYS - default false
+
 Conseil Lorre:
 * CONSEIL_LORRE_DB_NAME     - default conseil
 * CONSEIL_LORRE_DB_USER     - default foo
