@@ -141,7 +141,7 @@ docker run conseil conseil-api
 To run container with environment variables stated before you can use `-e` parameter, for example:
 
 ```
-docker run -e CONSEIL_XTZ_NODE_HOSTNAME =tezos.example.node.com -e CONSEIL_XTZ_NODE_PORT =443 conseil conseil-lorre 
+docker run -e CONSEIL_XTZ_NODE_HOSTNAME=tezos.example.node.com -e CONSEIL_XTZ_NODE_PORT=443 conseil conseil-lorre 
 ```
 
 ## Running a JAR file
