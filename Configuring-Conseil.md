@@ -2,33 +2,34 @@
 
 Conseil and Lorre need to be configured correctly or they won't run at all. 
 
-**Note that naming convention on released versions is still `CamelCase`, while the default one on master is `Kebab-case`**
-
 ## Basic Configuration
 
-In the repository the file [`conseil-common/src/main/resources/reference.conf`](https://github.com/Cryptonomic/Conseil/blob/master/conseil-common/src/main/resources/reference.conf) contains common configuration items. Configuration for specific applications can be found in relevant modules ([`conseil-api/src/main/resources/application.conf`](https://github.com/Cryptonomic/Conseil/blob/master/conseil-api/src/main/resources/application.conf) and [`conseil-lorre/src/main/resources/application.conf`](https://github.com/Cryptonomic/Conseil/blob/master/conseil-lorre/src/main/resources/application.conf)). Most of the default values should suffice for everyone. However, you will need to use a custom configuration file or environment variables which will override `reference.conf` and `application.conf` with the particular details of your own deployment.
+In the repository the file `conseil-common/src/main/resources/reference.conf` contains common configuration items. Configuration for specific applications can be found in relevant modules ([`conseil-api/src/main/resources/application.conf`](https://github.com/Cryptonomic/Conseil/blob/master/conseil-api/src/main/resources/application.conf) and `conseil-lorre/src/main/resources/application.conf`). Most of the default values should suffice for everyone. However, you will need to use a custom configuration file which will override `reference.conf` and `application.conf` with the particular details of your own deployment.
 
-### Configuration file
+In most cases, you can create a config file of your own along this pattern:
 
-**Note that format of the configuration file for released versions is different than presented here.**
-To see previous configuration format, please check [this link](https://github.com/Cryptonomic/Conseil/wiki/Configuring-Conseil/730368b7046e479f7e8789a7d335ba1c12b76ed8).
 ```yaml
 include required(classpath("developer.conf"))
 
-platforms: [
-  {
-    name: "tezos"
-    network: "mainnet"
-    enabled: true
-    node {
+conseil {
+  hostname: "0.0.0.0"
+  port: 1337
+}
+
+platforms {
+  tezos {
+    #Replace this with the name of the Tezos network you want to use
+    mainnet { 
+      node {
         #Replace the below entries with the address of your Tezos node
         protocol: "http",
         hostname: "localhost",
         port: 8732
-        path-prefix: ""
+        pathPrefix: ""
+      }
     }
   }
-]
+}
 
 conseil {
  hostname: "0.0.0.0"
@@ -38,6 +39,7 @@ conseil {
   dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
   properties {
     # Replace the below lines with details of your database configured with the Conseil database schema
+    databaseName = "conseil"
     user = "myuser"
     password = "mypassword"
     url = "jdbc:postgresql://localhost:5432/conseil"
@@ -53,42 +55,6 @@ See the comments in the extract above for values which you will need to customiz
 
 Once you are satisfied with the file you can use it for [[Running Conseil]]. 
 
-### Environment variables
-
-**Note that this future is currently available only on master.**
-
-The most comment properties can be also changed by exporting specific environment variables before running Conseil modules.
-
-Here you can find list of properties which can be changed:
-
-Common module:
-- `CONSEIL_XTZ_NETWORK` - The name of the Tezos network.
-- `CONSEIL_XTZ_ENABLED` - Indicates if this network should be enabled. If disabled all components will skip it.
-- `CONSEIL_XTZ_NODE_PROTOCOL` - The protocol used by Tezos Node.
-- `CONSEIL_XTZ_NODE_HOSTNAME` - The hostname used by Tezos Node.
-- `CONSEIL_XTZ_NODE_PORT` - The port used by Tezos Node.
-- `CONSEIL_XTZ_NODE_PATH_PREFIX` - The path prefix used by Tezos Node.
-- `CONSEIL_BTC_NETWORK` - The name of the Bitcoin network.
-- `CONSEIL_BTC_ENABLED` - Indicates if this network should be enabled. If disabled all components will skip it.
-
-Conseil-api module:
-- `CONSEIL_API_HOSTNAME` - The hostname under which API will be hosted.
-- `CONSEIL_API_PORT` - The port under which API will be exposed.
-- `CONSEIL_API_DB_USER` - The name of the user, used for making database connection.
-- `CONSEIL_API_DB_PASSWORD` - The password of the user, used for making database connection.
-- `CONSEIL_API_DB_URL` - The connection string (url) for making database connection, e.g: `jdbc:postgresql://localhost:5432/postgres`.
-- `CONSEIL_API_KEY` - The api key used to authorize queries for API.
-- `CONSEIL_API_ALLOW_BLANK_KEYS` - Indicates if API allows blank api keys.
-
-Conseil-lorre module:
-- `CONSEIL_LORRE_DB_USER` - The name of the user, used for making database connection.
-- `CONSEIL_LORRE_DB_PASSWORD` - The password of the user, used for making database connection.
-- `CONSEIL_LORRE_DB_URL` - The connection string (url) for making database connection, e.g: `jdbc:postgresql://localhost:5432/postgres`.
-- `CONSEIL_LORRE_DEPTH` - Indicates how many blocks to synchronize, starting from head hash. Use -1 or `all` for everything and 0 or `new` to only get new ones.
-- `CONSEIL_LORRE_HEAD_HASH` - Indicates the head hash, as starting point for making blocks synchronization.
-
-Once you are satisfied with the environment variables you can use it for [[Running Conseil]]. 
-
 ## Advanced Configuration
 
 ### Additional fine-grained configuration
@@ -103,18 +69,18 @@ conseil {
 }
 
 lorre {
-  batched-fetches {
+  batchedFetches {
     # The following configs defines how many concurrent requests we'd like to run
     #   against a tezos node to speed up fetching of data
 
     #Used when getting accounts from tezos
-    account-concurrency-level: 5
+    accountConcurrencyLevel: 5
 
     #Used when getting operation data for each new block just fetched
-    block-operations-concurrency-level: 10
+    blockOperationsConcurrencyLevel: 10
 
     #Used to paginate blocks read from tezos before each db storage
-    block-page-size: 500
+    blockPageSize: 500
 
   }
 }
@@ -205,8 +171,8 @@ To enable such support an extra configuration entry is required on the custom co
 tns {
   carthagenet {           # the tezos network where the contract is deployed
     name: "My TNS"        # a descriptive name
-    contract-type: "TNS"   # identifies the type of service
-    account-id: "KT1A56kL3haAxDwg6XycsBejoHb5Ubb9XVCT" # the address for the TNS contract
+    contractType: "TNS"   # identifies the type of service
+    accountId: "KT1A56kL3haAxDwg6XycsBejoHb5Ubb9XVCT" # the address for the TNS contract
   }
 }
 ```
@@ -229,7 +195,7 @@ The configuration entry specifies, for the running Lorre instance, after which l
 
 It will look like the following excerpt
 ```yaml
-lorre.chain-events: [
+lorre.chainEvents: [
   {
     type: accountsRefresh,
     levels: {
