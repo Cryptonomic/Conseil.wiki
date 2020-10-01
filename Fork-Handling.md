@@ -2,7 +2,7 @@
 
 ### Fork Detection
 
-We plan to scan the entire chain (~106) with a binary search - which should take ~20 steps in the worst case. From there we linearly backtrack the first matching block hash to find the exact point where the fork happened.
+We plan to scan the entire chain (~106) with a binary search - which should take ~20 steps in the worst case. This allow us to track the first matching block hash where the fork happened.
 
 If we call `HashSearch = Level => Hash`, we essentially depend on the couple
 - Local HashSearch
@@ -10,7 +10,7 @@ If we call `HashSearch = Level => Hash`, we essentially depend on the couple
 
 Trigger: at each cycle start, we want to run such a search to verify if the node and Conseil agree on the hash of the local (conseil) head block’s level.
 
-ForkDetector is built from those same search functions to run the binary+linear scan algorithm that finds the lowest Level where local and remote searches yield different Hash values.
+ForkDetector is built from those same search functions to run the binary scan algorithm that finds the lowest Level where local and remote searches yield different Hash values.
 
 #### Fork audit log
 We want to add a new table (forks) that will log the detection results with the following data:
