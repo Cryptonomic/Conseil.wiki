@@ -46,3 +46,9 @@ Additionally regular logs are also printed in the JSON format:
 ```
 Important note, single JSON log is written in one line, so it's not formatted as well as in the example. 
 
+## Debugging Only
+
+_IMPORTANT NOTE_: the following flags may actually break the consistency of your data if used in a production environment. They are designed to simplify debugging or testing on preparatory/local deployments, removing parts of the indexer processing that might be irrelevant for the currently tested feature.  
+If a flag can be safely used in a running production environment, it will be marked as such.
+
+ * `CONSEIL_LORRE_BLOCK_RIGHTS_FETCHING_ENABLED` - you can set this to `false` to turn off updates from "future rights" to baking and endorsing. This will reduce the processing load and logs information produced by this heavy-weight task.
