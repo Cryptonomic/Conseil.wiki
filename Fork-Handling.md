@@ -2,7 +2,7 @@
 
 ### Fork Detection
 
-We plan to scan the entire chain (~10^6) with a binary search - which should take ~20 steps in the worst case. This allow us to track the first matching block hash where the fork happened.
+We plan to scan the entire chain (~10^6) with a binary search - which should take ~20 steps in the worst case. This allow us to track the first matching block hash where a fork eventually happened.
 
 We define a type: `BlockIdSearch = Level => BlockHash`, and therefore depend on the couple of services
 - Indexer BlockIdSearch
@@ -111,8 +111,8 @@ Having done that, the main indexing loop, which keeps track of those in a in-mem
 ## Arising Issues
 [In progress]
 
- - tezos_names , the table doesn’t refer the block, yet values might be invalidated nonetheless
- - BigMap-related tables (big_maps, big_map_contents, originated_account_maps) have no reference to the level, but would be invalidated nonetheless
+ - `tezos_names`, the table doesn’t refer the block, yet values might be invalidated nonetheless
+ - BigMap-related tables (`big_maps`, `big_map_contents`, `originated_account_maps`) have no reference to the level, but would be invalidated nonetheless
 
 ### Detector shortcomings for the simplest implementation
 A reasonable question is, what happens if the fork detector algorithm tries to locate a moving target?
