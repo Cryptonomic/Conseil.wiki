@@ -14,7 +14,9 @@ Conseil consists of two processes:
 
 [[Building Conseil]]
 
-[[Configuring Conseil]]
+[[Configuring Conseil (latest release)]]
+
+[[Configuring Conseil (master branch)]]
 
 [[Developing Conseil]]
 
