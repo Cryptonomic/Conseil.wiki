@@ -146,11 +146,29 @@ Alternatively, you can build your JAR file by following the instructions on [[Bu
 
 You will need to create a configuration file. See [[Configuring Conseil (latest release)]] or [[Configuring Conseil (master branch)]] for details. 
 
-To start the Lorre indexer:
+#### To start the Lorre indexer:
 
 `java -Dconfig.file=conseil.conf -jar conseil-lorre.jar <platform> <network>`
 
-To start the Conseil API:
+Lorre can also be configured further with the following command line args:
+
+`Usage: lorre [options] platform network`
+
+  `platform                which platform to use`
+  `network                 which network to use`
+  `-h, --headHash <value>  from which block to start. Default to actual head`
+  `-d, --depth <value>     how many blocks to synchronize starting with head: use -1 or `all` for everything and 0 or `new` to only get new ones)`
+  `-v, --verbose           print additional configuration info when the application is launched`
+  `-h, --help              prints this usage text`
+
+#### To start the Conseil API:
 
 `java -Dconfig.file=conseil.conf -jar conseil-api.jar`
 
+The Conseil API can also be configured further with the following command line args:
+
+`Usage: conseil-api [options]`
+
+  `-v, --verbose    print additional configuration info when the application is launched`
+  `-f, --fail-fast  stops without retrying if the initialization process fails for any reason`
+  `-h, --help       prints this usage text`
