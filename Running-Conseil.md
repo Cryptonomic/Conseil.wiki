@@ -144,7 +144,7 @@ Alternatively, you can build your JAR file by following the instructions on [[Bu
 
 ### Run the JAR file
 
-You will need to create a configuration file. See [[Configuring Conseil]] for details. 
+You will need to create a configuration file. See [[Configuring Conseil (latest release)]] or [[Configuring Conseil (master branch)]] for details. 
 
 To start the Lorre indexer:
 
