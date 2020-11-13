@@ -167,8 +167,10 @@ Lorre can also be configured further with the following command line args:
 
 The Conseil API can also be configured further with the following command line args:
 
-`Usage: conseil-api [options]`
+```
+Usage: conseil-api [options]
 
-  `-v, --verbose    print additional configuration info when the application is launched`
-  `-f, --fail-fast  stops without retrying if the initialization process fails for any reason`
-  `-h, --help       prints this usage text`
+  -v, --verbose    print additional configuration info when the application is launched
+  -f, --fail-fast  stops without retrying if the initialization process fails for any reason
+  -h, --help       prints this usage text
+```
