@@ -152,14 +152,16 @@ You will need to create a configuration file. See [[Configuring Conseil (latest 
 
 Lorre can also be configured further with the following command line args:
 
-`Usage: lorre [options] platform network`
+```
+Usage: lorre [options] platform network
 
-  `platform                which platform to use`
-  `network                 which network to use`
-  `-h, --headHash <value>  from which block to start. Default to actual head`
-  `-d, --depth <value>     how many blocks to synchronize starting with head: use -1 or `all` for everything and 0 or `new` to only get new ones)`
-  `-v, --verbose           print additional configuration info when the application is launched`
-  `-h, --help              prints this usage text`
+  platform                which platform to use
+  network                 which network to use
+  -h, --headHash <value>  from which block to start. Default to actual head
+  -d, --depth <value>     how many blocks to synchronize starting with head: use -1 or `all` for everything and 0 or `new` to only get new ones)
+  -v, --verbose           print additional configuration info when the application is launched
+  -h, --help              prints this usage text
+```
 
 #### To start the Conseil API:
 
