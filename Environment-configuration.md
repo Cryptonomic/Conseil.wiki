@@ -4,6 +4,8 @@ Here we collect the most relevant:
 
  * `LORRE_FAILURE_IGNORE` - if set to `yes` or `true`, will not stop the Lorre sync process in the face of generic failures to download blocks/operations/accounts data, independently of the cause, unless some critical process error was encountered (which will stop the running process anyway).  
    If the var is not set, the process will stop at the first error encountered.
+ * `CONSEIL_LORRE_FORK_DETECTION_ENABLED` - this feature-flag defaults to `false` and it will enable the algorithm to detect and correct data inconsistencies due to a fork of the chain that affects data already indexed by Lorre.
+   See also the section on _Fork Handling_ of this wiki.
  * `LORRE_BIG_MAPS_LOG_LEVEL` - will change the log-level used to output messages from the BigMapsOperations.  
    Generally set to `INFO`, turning the log to `DEBUG` will show a much more detailed description of what will be done for each block's operations involving storage of big maps data.  
    This comes handy, e.g., to gain additional insight of what's happening in case of Lorre sync failures on one of the infra environments, requiring a simpler env change to turn on detailed logging.
