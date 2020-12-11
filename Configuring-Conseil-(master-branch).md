@@ -186,6 +186,26 @@ lorre.db {
   maxConnections: 10
 }
 ```
+
+#### Fine-grained debug logs for remote node communications
+When there is some issue while the Lorre indexer connects to the blockchain node and gets the data, it might turn useful to trace the actual requests/responses between the two.
+
+You can enable a fine-grained logging of those by setting on an additional flag attribute named `trace-calls` in your configuration entry for the node, as shown in the following example
+
+```
+  node {
+    protocol: "http"
+    hostname: "localhost"
+    port: 50002
+    path-prefix: ""
+    trace-calls: "true"
+  }
+```
+
+Turning calls tracing on will print a debug log entry for each rpc call and response, including detailed descriptions of the http calls and payloads of request and response.
+
+Consider this as a temporary tool because it will result in a significant amount of logging being produced.
+
 ### Smart-contracts support
 #### Tezos Name Service
 
