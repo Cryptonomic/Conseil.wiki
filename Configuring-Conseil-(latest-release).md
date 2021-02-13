@@ -16,36 +16,37 @@ conseil {
   port: 1337
 }
 
-platforms {
-  tezos {
-    #Replace this with the name of the Tezos network you want to use
-    mainnet { 
-      node {
+platforms: [
+  {
+    name: "tezos"
+    network: "mainnet"
+    enabled: true
+    node {
         #Replace the below entries with the address of your Tezos node
         protocol: "http",
         hostname: "localhost",
         port: 8732
-        pathPrefix: ""
-      }
+        path-prefix: ""
     }
   }
-}
+]
 
 conseil {
- hostname: "0.0.0.0"
- port: 1337
+  hostname: "0.0.0.0"
+  port: 1337
 
- db {
-  dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
-  properties {
-    # Replace the below lines with details of your database configured with the Conseil database schema
-    databaseName = "conseil"
-    user = "myuser"
-    password = "mypassword"
-    url = "jdbc:postgresql://localhost:5432/conseil"
+  db {
+    dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
+    properties {
+      # Replace the below lines with details of your database configured with the Conseil database schema
+      databaseName = "conseil"
+      user = "myuser"
+      password = "mypassword"
+      url = "jdbc:postgresql://localhost:5432/conseil"
+    }
+    numThreads = 20
+    maxConnections = 20
   }
-  numThreads = 20
-  maxConnections = 20
 }
 
 lorre.db = ${conseil.db}
