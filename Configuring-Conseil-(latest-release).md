@@ -196,7 +196,7 @@ The configuration entry specifies, for the running Lorre instance, after which l
 
 It will look like the following excerpt
 ```yaml
-lorre.chainEvents: [
+lorre.chain-events: [
   {
     type: accountsRefresh,
     levels: {
