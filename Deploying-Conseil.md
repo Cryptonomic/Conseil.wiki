@@ -1,7 +1,7 @@
 # Cryptonomic's Deployment
 The following diagram is a description of how we've deployed Conseil
 
-![Host table](https://drive.google.com/file/d/1ok7oLU74hlqAdaVc4eEUMRLdBDaR6laX/preview)
+![Host table](https://drive.google.com/uc?id=1ok7oLU74hlqAdaVc4eEUMRLdBDaR6laX)
 
 # Restoring from a DB Dump
 The following steps should be taken to restore a Conseil instance from a previously taken database dump.
