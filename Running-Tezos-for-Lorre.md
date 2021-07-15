@@ -1,5 +1,11 @@
 ## Running a Tezos node for Lorre indexing
 
+### Running Tezos testnets
+
+To run testnets check out current latest testnet on https://tezos.gitlab.io/introduction/test_networks.html and use  prepared script mentioned there. 
+
+### Running Tezos mainnet
+
 You will need to run a Tezos node in archive mode so Lorre can pull data from it for its indexing. Here, we describe how to run Tezos in a Docker container. 
 
 First, prepare a configuration file called `config.json` for the Tezos container along the lines of this example:
