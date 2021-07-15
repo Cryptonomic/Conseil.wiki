@@ -274,9 +274,9 @@ Multiple fields can be aggregated and the same field can be aggregated with diff
 
 #### `output`
 
-Default result set format is JSON, it is possible however to output csv instead for exporting larger datasets that will then be imported into other tools.
+Default result set format is JSON, it is possible however to output csv instead for exporting larger datasets that will then be imported into other tools. There is also possibility to return query which is being ran on the DB with `sql` output type.
 
-`'output': 'csv|json'`
+`'output': 'csv|json|sql'`
 
 ### Business Intelligence &amp; Analytics
 
@@ -301,6 +301,26 @@ Send this query to `/v2/data/tezos/<network>/blocks` Note that `orderBy` below e
     "limit": 50,
     "output": "csv"
 }
+```
+
+When you make this query with `sql` output 
+
+
+```json
+{
+    "fields": ["baker", "level"],
+    "predicates": [{ "field": "timestamp", "set": [1554076800000, 1556668799000], "operation": "between", "inverse": false }],
+    "orderBy": [{ "field": "count_level", "direction": "desc" }],
+    "aggregation": [{ "field": "level", "function": "count" }],
+    "limit": 50,
+    "output": "sql"
+}
+```
+
+you'll get following response:
+
+```
+SELECT COUNT(level) as count_level,baker FROM tezos.blocks WHERE true  AND timestamp BETWEEN '2019-04-01 00:00:00.0' AND '2019-04-30 23:59:59.0' AND invalidated_asof ISNULL GROUP BY baker ORDER BY count_level desc LIMIT 50
 ```
 
 #### Top 50 Bakers by delegator balance
@@ -534,7 +554,7 @@ A note on predicate conjunction/disjunction
 
 - By default all predicates with no specified group-name belong to the same un-named group
 - predicates within the same group are joined via the "AND" operator
-- predicates between separate groups are joing via the "OR" operator
+- predicates between separate groups are joining via the "OR" operator
 
 
 ### Query on the temporal table
@@ -623,7 +643,7 @@ Get all records for an account over a range of blocks
 
 Note on temporal tables:
 
-- Temporal tables contains `asof` column which has information about the timestamp
+- Temporal tables contains `asof` and `block_level` columns which have information about the timestamp and block level
 - besides that they contain the same columns as regular tables and can be queried as them
 
 ### Preprocessed Data
