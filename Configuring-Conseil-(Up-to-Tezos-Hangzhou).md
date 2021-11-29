@@ -15,20 +15,35 @@ The below is a reasonable custom configuration file to run Conseil and Lorre wit
 TODO: Siddharth to paste actual config file. 
 
 ```yaml
-include required(classpath("developer.conf"))
+include required(classpath("application.conf"))
+
 
 platforms: [
   {
     name: "tezos"
     network: "mainnet"
     enabled: true
-    node {
+    node: {
         #Replace the below entries with the address of your Tezos node
-        protocol: "http",
-        hostname: "localhost",
+        protocol: "http"
+        hostname: "localhost"
         port: 8732
         path-prefix: ""
     }
+     db:
+     {
+      dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
+      properties
+      {
+        # Replace the below lines with details of your database configured with the Conseil database schema
+        databaseName = "conseil"
+        user = "myuser"
+        password = "mypassword"
+        url = "jdbc:postgresql://localhost:5432/conseil"
+      }
+      numThreads = 20
+      maxConnections = 20
+     }
   }
 ]
 
@@ -36,19 +51,41 @@ conseil {
  hostname: "0.0.0.0"
  port: 1337
 
- db {
-  dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
-  properties {
-    # Replace the below lines with details of your database configured with the Conseil database schema
-    user = "myuser"
-    password = "mypassword"
-    url = "jdbc:postgresql://localhost:5432/conseil"
-  }
-  numThreads = 20
-  maxConnections = 20
+
+ security: {
+      api-keys: {
+         keys: ["galleon", "arronax", "mininax", "hooman"]
+   }
+ }
 }
 
-lorre.db = ${conseil.db}
+lorre.chain-events: [
+  {
+    type: accountsRefresh,
+    levels: {
+      ".*"   : [655361]
+    }
+  }
+]
+
+lorre.db:
+     {
+      dataSourceClass = "org.postgresql.ds.PGSimpleDataSource"
+      properties
+      {
+        # Replace the below lines with details of your database configured with the Conseil database schema
+        databaseName = "conseil"
+        user = "myuser"
+        password = "mypassword"
+        url = "jdbc:postgresql://localhost:5432/conseil"
+      }
+      numThreads = 20
+      maxConnections = 20
+     }
+
+lorre.enabled-features.metadata-fetching-is-on: false
+
+
 ```
 
 See the comments in the extract above for values which you will need to customize. This file will pull in defaults from `reference.conf` and `application.conf` and only override the settings mentioned in it.
