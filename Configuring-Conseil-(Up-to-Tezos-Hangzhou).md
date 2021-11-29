@@ -210,7 +210,7 @@ akka {
 
 TODO: Siddharth to update to new format. 
 
-In addition to that, both `lorre.db` and `conseil.db` allows finer configuration details for the database access, where the `properties` can be any of those described in the [java postgres driver documentation](https://jdbc.postgresql.org/documentation/publicapi/org/postgresql/ds/common/BaseDataSource.html)
+In addition to that, both `lorre.db` and `platforms.db` allows finer configuration details for the database access, where the `properties` can be any of those described in the [java postgres driver documentation](https://jdbc.postgresql.org/documentation/publicapi/org/postgresql/ds/common/BaseDataSource.html)
 
 An example of an SSL remote connection might look like
 
