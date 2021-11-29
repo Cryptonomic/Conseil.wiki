@@ -85,6 +85,7 @@ lorre.db:
       numThreads = 20
       maxConnections = 20
      }
+
 #This feature is not yet tested or released
 lorre.enabled-features.metadata-fetching-is-on: false
 
