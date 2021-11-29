@@ -54,15 +54,18 @@ conseil {
 
  security: {
       api-keys: {
+         #replace the below lines with Access Keys(for Counseil)  of your choosing 
          keys: ["galleon", "arronax", "mininax", "hooman"]
    }
  }
 }
 
+
 lorre.chain-events: [
   {
     type: accountsRefresh,
     levels: {
+      #This handles the Babylon airdrop
       ".*"   : [655361]
     }
   }
@@ -82,7 +85,7 @@ lorre.db:
       numThreads = 20
       maxConnections = 20
      }
-
+#This feature is not yet tested or released
 lorre.enabled-features.metadata-fetching-is-on: false
 
 
